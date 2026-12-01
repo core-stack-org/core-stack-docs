@@ -87,6 +87,9 @@ extra_css:
 extra_javascript:
   - javascripts/api-metadata.js
 
+hooks:
+  - hooks/kyl_guide.py
+
 plugins:
   - search
   - blog
@@ -164,6 +167,7 @@ nav:
   - Community:
       - community/index.md
       - How CoRE Stack Is Used: community/how-core-stack-is-used.md
+      - Know Your Landscape Guide: community/know-your-landscape.md
       - Innovation Challenges:
           - community/innovation-challenges/index.md
           - CoRE Stack Innovation Challenge: community/innovation-challenges/core-stack-innovation-challenge.md
@@ -195,6 +199,7 @@ nav:
 
 exclude_docs: |
   server/infra/
+  kyl-guide/
 
 not_in_nav: |
   developers/integrations/index.md
