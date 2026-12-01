@@ -16,7 +16,7 @@
         <link rel="prev" href="../concepts/how-pipelines-work-algorithmically/">
       
       
-        <link rel="next" href="how-current-data-was-computed/">
+        <link rel="next" href="mcp/">
       
       
         
@@ -629,6 +629,8 @@
       
         
       
+        
+      
     
     
     
@@ -684,6 +686,34 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
               
             
               
@@ -2600,12 +2630,13 @@
 <div class="admonition tip">
 <p class="admonition-title">Need an API key?</p>
 <p><a class="md-button md-button--primary" href="https://dashboard.core-stack.org/">Register or sign in at dashboard.core-stack.org</a>
-Then generate an API key before using the authenticated public-data APIs.</p>
+You can generate an <code>X-API-Key</code> directly from the dashboard, or programmatically via the Auth APIs (<code>POST /api/v1/auth/login/</code> followed by <code>POST /api/v1/generate_api_key/</code>). See <a href="public-apis/#1-authentication">Authentication</a> for both methods.</p>
 </div>
 <hr />
 <h2 id="key-pages">Key Pages<a class="headerlink" href="#key-pages" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Move to <a href="public-apis/">Public APIs</a> for API keys, Swagger, ReDoc, and the public API catalog.</li>
+<li>Start with <a href="mcp/">MCP</a> if you want to connect AI assistants and agents to CoRE Stack data using the Model Context Protocol.</li>
+<li>Move to <a href="public-apis/">Public APIs</a> for authentication (dashboard and API-based), v1 and v2 API catalogs, Swagger, and ReDoc.</li>
 <li>Try the <a href="public-apis/#water-balance-analysis">Water Balance Analysis</a> or <a href="public-apis/#cropping-intensity-analysis">Cropping Intensity Analysis</a> notebooks when you want a worked API example.</li>
 <li>Use <a href="api-metadata/">API Metadata</a> when you need the fields, types, units, and descriptions returned by the public APIs.</li>
 <li>Use <a href="stac-specs/">STAC Specs</a> when you need metadata, styles, and download structure.</li>
