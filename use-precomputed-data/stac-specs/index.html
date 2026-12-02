@@ -1588,6 +1588,8 @@
       
         
       
+        
+      
     
     
     
@@ -1678,6 +1680,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../community/know-your-landscape/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Know Your Landscape Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
       
@@ -1706,7 +1736,7 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_3" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_4" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -1728,14 +1758,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5_3">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3228,21 +3258,25 @@
   <img alt="Figure 1. Pan India collections grouped by theme" src="../../assets/stac-specs/fig-01-pan-india-collections.png" loading="lazy" />
   <figcaption>Figure 1. Pan India collections grouped by theme</figcaption>
 </figure>
+
 <h3 id="2-follow-the-administrative-hierarchy">2. Follow the administrative hierarchy<a class="headerlink" href="#2-follow-the-administrative-hierarchy" title="Permanent link">&para;</a></h3>
 <p>Choose <strong>Tehsil Level &rarr; State &rarr; District &rarr; Tehsil</strong>. The screenshots show the state list and the Angul district and tehsil in Odisha.</p>
 <figure>
   <img alt="Figure 2. The Tehsil Level catalog listing states" src="../../assets/stac-specs/fig-02-tehsil-level-states.png" loading="lazy" />
   <figcaption>Figure 2. The Tehsil Level catalog listing states</figcaption>
 </figure>
+
 <figure>
   <img alt="Figure 3. A district collection listing its tehsils" src="../../assets/stac-specs/fig-03-district-tehsils.png" loading="lazy" />
   <figcaption>Figure 3. A district collection listing its tehsils</figcaption>
 </figure>
+
 <p>Open a tehsil to view its vector and raster items, then choose a layer.</p>
 <figure>
   <img alt="Figure 4. Vector and raster items in a tehsil collection" src="../../assets/stac-specs/fig-04-tehsil-items.png" loading="lazy" />
   <figcaption>Figure 4. Vector and raster items in a tehsil collection</figcaption>
 </figure>
+
 <h3 id="3-inspect-a-vector-item-and-download-its-assets">3. Inspect a vector item and download its assets<a class="headerlink" href="#3-inspect-a-vector-item-and-download-its-assets" title="Permanent link">&para;</a></h3>
 <p>Open <strong>Annual water balance</strong>. Read the description at the top and <strong>Metadata and Calculations</strong> on the right to understand the fields. In <strong>Assets</strong>, use the data and style links or download buttons to obtain the layer and its QGIS style. These files can be reused in another geospatial platform or in code.</p>
 <p>Use <strong>Source</strong> to open the structured item metadata. It contains the item description, coverage and asset links for programmatic access.</p>
@@ -3250,12 +3284,14 @@
   <img alt="Figure 5. Annual water balance vector item with metadata and asset links" src="../../assets/stac-specs/fig-05-annual-water-balance-item.png" loading="lazy" />
   <figcaption>Figure 5. Annual water balance vector item with metadata and asset links</figcaption>
 </figure>
+
 <h3 id="4-inspect-a-raster-item-and-download-its-style">4. Inspect a raster item and download its style<a class="headerlink" href="#4-inspect-a-raster-item-and-download-its-style" title="Permanent link">&para;</a></h3>
 <p>Return to the item list and open <strong>Land Use Land Cover</strong> for the required year. Check the coverage period, description and class meanings. In <strong>Assets</strong>, download the raster data and its style. The QGIS section shows how to apply the downloaded QML style.</p>
 <figure>
   <img alt="Figure 6. Land Use Land Cover raster item with class descriptions and assets" src="../../assets/stac-specs/fig-06-lulc-raster-item.png" loading="lazy" />
   <figcaption>Figure 6. Land Use Land Cover raster item with class descriptions and assets</figcaption>
 </figure>
+
 <hr />
 <h2 id="option-2-access-stac-indexed-data-programmatically-in-python">Access STAC indexed data programmatically in Python<a class="headerlink" href="#option-2-access-stac-indexed-data-programmatically-in-python" title="Permanent link">&para;</a></h2>
 <ul>
@@ -3269,6 +3305,7 @@
   <img alt="Figure 7. Notebook input cells for the STAC API collection" src="../../assets/stac-specs/fig-07-notebook-collection-input.png" loading="lazy" />
   <figcaption>Figure 7. Notebook input cells for the STAC API collection</figcaption>
 </figure>
+
 <p>In <strong>Find layers for an area</strong>, edit the bounding box and check the orange rectangle on the basemap.</p>
 <h3 id="2-filter-the-item-list-and-inspect-the-assets">2. Filter the item list and inspect the assets<a class="headerlink" href="#2-filter-the-item-list-and-inspect-the-assets" title="Permanent link">&para;</a></h3>
 <p>Use <strong>Search by location</strong> to inspect the item table. Add a date interval or an exact keyword to narrow the search. The filters operate on item metadata through the STAC API; <code>limit</code> sets the page size and <code>max_items</code> caps the returned items.</p>
@@ -3283,6 +3320,7 @@
   <img alt="Figure 8. Drainage Lines vector example styled with the published QML" src="../../assets/stac-specs/fig-08-drainage-lines-styled.png" loading="lazy" />
   <figcaption>Figure 8. Drainage Lines vector example styled with the published QML</figcaption>
 </figure>
+
 <p>The raster example reads the GeoTIFF asset and uses its published land-cover classes. Keep each dataset with its matching QML style. The same data and style assets can be loaded in GeoLibre or QGIS, as described below.</p>
 <hr />
 <h2 id="option-3-add-a-stac-layer-in-geolibre">Add a STAC layer in GeoLibre<a class="headerlink" href="#option-3-add-a-stac-layer-in-geolibre" title="Permanent link">&para;</a></h2>
@@ -3301,17 +3339,20 @@
   <img alt="Figure 9. Connect to the STAC API in the STAC Catalogs panel" src="../../assets/stac-specs/fig-09-geolibre-stac-connect.png" loading="lazy" />
   <figcaption>Figure 9. Connect to the STAC API in the STAC Catalogs panel</figcaption>
 </figure>
+
 <p>Enter the endpoint below in <strong>STAC catalog or API URL</strong> and click <strong>Connect</strong>:</p>
 <ul>
 <li><strong>STAC API:</strong> <a href="https://api.stac.core-stack.org/">https://api.stac.core-stack.org/</a></li>
 </ul>
 <p>Select <code>masalia</code> from the collections list, then click <strong>Search items</strong> to browse its datasets.</p>
 <p>In <strong>Additional search parameters (JSON, STAC API only)</strong>, use an <code>ids</code> list to find an exact item, as shown below. Put text in double quotes and item IDs inside square brackets:</p>
-<div class="highlight"><pre><span></span><code>{&quot;ids&quot;: [&quot;jharkhand_dumka_masalia_drainage_lines_vector&quot;]}</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>{&quot;ids&quot;: [&quot;jharkhand_dumka_masalia_drainage_lines_vector&quot;]}
+</span></code></pre></div>
 <figure>
   <img alt="Figure 10. Search Masalia items using ids list shown" src="../../assets/stac-specs/fig-10-geolibre-search-ids.png" loading="lazy" />
   <figcaption>Figure 10. Search Masalia items using ids list shown</figcaption>
 </figure>
+
 <h3 id="2-add-a-vector-layer-and-import-its-style">2. Add a vector layer and import its style<a class="headerlink" href="#2-add-a-vector-layer-and-import-its-style" title="Permanent link">&para;</a></h3>
 <p>Select <strong>Drainage Lines</strong> and use <strong>Zoom</strong> to view its coverage. Choose <strong>Vector Layer &mdash; GeoJSON</strong> in the asset dropdown and click <strong>Add</strong>. Select <strong>QGIS Style file</strong> in the dropdown and click <strong>Download</strong>. If the link opens the QML on GitHub, save the file or copy the complete QML text.</p>
 <p>Open <strong>Layer actions</strong> and choose <strong>Styles &rarr; Import style from file</strong> or <strong>Import style from text&hellip;</strong>. Select the saved QML file, or paste the copied QML text, then click <strong>Import</strong>. If the drainage lines are faint, use the <strong>Layer Style</strong> panel to increase <strong>Stroke width</strong>, as shown in the video.</p>
@@ -3319,6 +3360,7 @@
   <img alt="Figure 11. Import a vector layer style from the layer action menu" src="../../assets/stac-specs/fig-11-geolibre-import-vector-style.png" loading="lazy" />
   <figcaption>Figure 11. Import a vector layer style from the layer action menu</figcaption>
 </figure>
+
 <h3 id="3-find-items-around-the-map-view">3. Find items around the map view<a class="headerlink" href="#3-find-items-around-the-map-view" title="Permanent link">&para;</a></h3>
 <p>Use <strong>Search places</strong> to find <strong>Dumka, Jharkhand</strong> and focus the map around the area of interest. In the STAC panel, clear the JSON filter and enable <strong>Limit search to the current map extent</strong>. Use <strong>Draw bbox on map</strong> to refine the area, then click <strong>Search items</strong>.</p>
 <p>Adjust the box when the map frame includes too much area. Review the results and use <strong>Load more</strong> to see additional items.</p>
@@ -3326,6 +3368,7 @@
   <img alt="Figure 12. Draw a bounding box and search for items around the map view" src="../../assets/stac-specs/fig-12-geolibre-draw-bbox.png" loading="lazy" />
   <figcaption>Figure 12. Draw a bounding box and search for items around the map view</figcaption>
 </figure>
+
 <h3 id="4-create-the-raster-class-style-in-geolibre">4. Create the raster class style in GeoLibre<a class="headerlink" href="#4-create-the-raster-class-style-in-geolibre" title="Permanent link">&para;</a></h3>
 <p>Select <strong>CLART</strong>. Choose <strong>Raster Layer &mdash; COG</strong> in the asset dropdown and click <strong>Download</strong>. Open <strong>Add Data &rarr; Raster Layer</strong> and select the downloaded GeoTIFF. Download the item's <strong>QGIS Style</strong> asset. In the raster example, the QML class style is recreated using the raster attribute table. Read the class values, labels and colours from the QML file.</p>
 <p>Open the layer action menu and choose <strong>Open Raster attribute table</strong>. For each raster class, enter its label and colour. Use the colour picker's <strong>HEX</strong> input to copy the colour from the QML file. Choose <strong>Apply symbology</strong> to preview the result and repeat for the remaining classes.</p>
@@ -3333,11 +3376,13 @@
   <img alt="Figure 13. Edit raster class labels and colours in the attribute table" src="../../assets/stac-specs/fig-13-geolibre-raster-attribute-table.png" loading="lazy" />
   <figcaption>Figure 13. Edit raster class labels and colours in the attribute table</figcaption>
 </figure>
+
 <p>After styling all classes, choose <strong>Apply symbology</strong> and <strong>To legend</strong>. Use <strong>CSV</strong> to export the raster attribute table for reuse. Check that the map and legend use the intended labels and colours.</p>
 <figure>
   <img alt="Figure 14. Styled raster with class labels and a map legend" src="../../assets/stac-specs/fig-14-geolibre-styled-raster-legend.png" loading="lazy" />
   <figcaption>Figure 14. Styled raster with class labels and a map legend</figcaption>
 </figure>
+
 <p>For broader guidance on using GeoLibre through the CoRE Stack KYL page, follow the existing GeoLibre usage guide:</p>
 <ul>
 <li><strong>GeoLibre usage guide:</strong> <a href="https://docs.google.com/document/d/11wW9kKSCGzXQk4WAvPsKXkOMLWVYuZX_BmxS7xLLaQg/edit?usp=sharing">Open the GeoLibre usage guide</a></li>
@@ -3357,6 +3402,7 @@
   <img alt="Figure 15. Create the native STAC API connection in QGIS" src="../../assets/stac-specs/fig-15-qgis-new-stac-connection.png" loading="lazy" />
   <figcaption>Figure 15. Create the native STAC API connection in QGIS</figcaption>
 </figure>
+
 <p>Click <strong>Connect</strong> to list the available dataset items. <strong>All Collections</strong> is shown here without a spatial filter. Download only the required item assets for your project.</p>
 <h3 id="2-search-around-dumka">2. Search around Dumka<a class="headerlink" href="#2-search-around-dumka" title="Permanent link">&para;</a></h3>
 <p>Add <strong>OpenStreetMap</strong> from <strong>XYZ Tiles</strong> in the Browser panel. Use <strong>Pan Map</strong> and the mouse wheel to navigate to your desired location, say, Dumka in Jharkhand. Open <strong>Filters&hellip;</strong> and scroll the collections list to load more entries.</p>
@@ -3366,18 +3412,21 @@
   <img alt="Figure 16. Select nearby tehsil collections using the map extent" src="../../assets/stac-specs/fig-16-qgis-filter-collections.png" loading="lazy" />
   <figcaption>Figure 16. Select nearby tehsil collections using the map extent</figcaption>
 </figure>
+
 <h3 id="3-narrow-the-search-to-masalia">3. Narrow the search to Masalia<a class="headerlink" href="#3-narrow-the-search-to-masalia" title="Permanent link">&para;</a></h3>
 <p>Return to the map and pan and zoom to Masalia. Open <strong>Filters&hellip;</strong> again, set <strong>Spatial Extent</strong> to the current map canvas extent and keep only <code>masalia</code> selected. Click <strong>OK</strong>, then select <strong>Land Use Land Cover: 2024</strong>. Its reporting period is <strong>July 2024 to June 2025</strong>. Use the item's <strong>Details</strong> option to inspect its description, coverage and asset links.</p>
 <figure>
   <img alt="Figure 17. Limit the search to the Masalia collection and bounding box" src="../../assets/stac-specs/fig-17-qgis-masalia-search.png" loading="lazy" />
   <figcaption>Figure 17. Limit the search to the Masalia collection and bounding box</figcaption>
 </figure>
+
 <h3 id="4-download-the-raster-and-its-qml-style">4. Download the raster and its QML style<a class="headerlink" href="#4-download-the-raster-and-its-qml-style" title="Permanent link">&para;</a></h3>
 <p>Right-click the item and choose <strong>Download Assets</strong>. Set the download location to your project's asset folder. Select both the <strong>data</strong> asset and the <strong>style</strong> asset, then click <strong>OK</strong>. Keep the downloaded GeoTIFF and QML file together.</p>
 <figure>
   <img alt="Figure 18. Download the data and style assets into the project folder" src="../../assets/stac-specs/fig-18-qgis-download-assets.png" loading="lazy" />
   <figcaption>Figure 18. Download the data and style assets into the project folder</figcaption>
 </figure>
+
 <p>Use the data asset for the map layer. The thumbnail is a preview. Vector items commonly link to GeoJSON served by WFS; raster items commonly link to GeoTIFF served by WCS.</p>
 <h3 id="5-load-the-raster-and-apply-its-style">5. Load the raster and apply its style<a class="headerlink" href="#5-load-the-raster-and-apply-its-style" title="Permanent link">&para;</a></h3>
 <p>Choose <strong>Layer &rarr; Add Layer &rarr; Add Raster Layer</strong>. Browse to the downloaded GeoTIFF, add it to the project and zoom to the layer.</p>
@@ -3386,6 +3435,7 @@
   <img alt="Figure 19. Load the QML style from the Layer Styling panel" src="../../assets/stac-specs/fig-19-qgis-load-qml-style.png" loading="lazy" />
   <figcaption>Figure 19. Load the QML style from the Layer Styling panel</figcaption>
 </figure>
+
 <p>A style changes the layer's presentation, not its underlying data.</p>
 <h3 id="6-save-the-project-with-its-assets">6. Save the project with its assets<a class="headerlink" href="#6-save-the-project-with-its-assets" title="Permanent link">&para;</a></h3>
 <p>Choose <strong>Project &rarr; Save</strong>. Keep the QGIS project, downloaded raster and QML style in the project folder so that you can reopen the project and continue working with its assets.</p>
@@ -3393,6 +3443,7 @@
   <img alt="Figure 20. Save the QGIS project with the styled raster and legend" src="../../assets/stac-specs/fig-20-qgis-save-project.png" loading="lazy" />
   <figcaption>Figure 20. Save the QGIS project with the styled raster and legend</figcaption>
 </figure>
+
 <hr />
 <h2 id="how-stac-relates-to-the-public-apis">How STAC Relates To The Public APIs<a class="headerlink" href="#how-stac-relates-to-the-public-apis" title="Permanent link">&para;</a></h2>
 <p>Use STAC when you want:</p>
