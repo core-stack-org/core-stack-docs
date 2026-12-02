@@ -141,23 +141,47 @@ Follow this sequence to go from discovery to analysis (using `/api/v2/` for new 
 
 ## Example Notebooks
 
-These Colab notebooks are a good first step after you have an API key. They show how to turn CoRE Stack API responses into actual analysis, charts, and geospatial outputs.
+These Colab notebooks are a good first step after you have an API key. They show how to discover active locations, inspect API schemas, and turn CoRE Stack API and STAC responses into analysis, charts, and geospatial outputs. You can also browse all notebooks in the [Google Drive notebooks folder](https://drive.google.com/drive/folders/1QZ28euPmgq2tOdx8tvAei92nZ2MFHY7z).
 
-### Water Balance Analysis
+### 1. Introduction
 
-[Open the Water Balance Analysis notebook](https://colab.research.google.com/drive/1uZH1KZFbe0TUIgCECOz_2cQ1jUfZglsA?usp=sharing#scrollTo=K26lCyd3u93J){ .md-button .md-button--primary }
+[Open 01_introduction.ipynb in Colab](https://colab.research.google.com/drive/1HtjjuqyrBRz6AnOFfBLR3az2QuR2w9Zg?usp=sharing){ .md-button .md-button--primary }
 
-This notebook starts from latitude and longitude, queries the CoRE Stack API, and retrieves high-resolution GeoJSON with hydrological variables such as precipitation, runoff, evapotranspiration, and change in groundwater storage.
+Discover available active locations, inspect GET API specifications and required parameters, and download your first CoRE Stack dataset.
 
-The main idea is to treat `delta G` as the annual water account of a watershed: positive years suggest recharge, while negative years point toward depletion. It is a practical starting point for water-security planning, watershed comparison, and questions such as "where is rainfall becoming usable storage, and where is it being lost?"
+This notebook connects to the CoRE Stack API using your `CORE_STACK_API_KEY`, lists active states, districts, and tehsils (exportable as CSV), reads tehsil tables via `get_tehsil_data` (starting with `terrain`), lets you pick specific columns, and saves the resulting dataset as CSV.
 
-### Cropping Intensity Analysis
+### 2. Know Your Micro-Watershed
 
-[Open the Cropping Intensity Analysis notebook](https://colab.research.google.com/drive/1zv9TWdzfaEanE_i1kKw2Cr2snoCEhuIg?usp=sharing){ .md-button .md-button--primary }
+[Open 02_know_your_micro_watershed.ipynb in Colab](https://colab.research.google.com/drive/1cgXKhi9Lsf2mHtRsVZbeW69xjof1T-f5?usp=sharing){ .md-button .md-button--primary }
 
-This notebook fetches MWS identifiers and uses the annual cropping-intensity dataset to inspect how land use changes across seasons and years.
+Inspect any micro-watershed from CoRE Stack's country-wide Micro-Watershed Registry, check its available datasets, and trace its water connections.
 
-It breaks agricultural use into single-cropped, double-cropped, and triple-cropped percentages, making it useful for irrigation assessment, food-security analysis, agricultural change detection, and understanding the pulse of a region over time.
+Using `get_mws_geometries` (or `get_mwsid_by_latlon`), `get_mws_data`, and `get_tehsil_data`, this notebook compares fortnightly rainfall (`precipitation`), evapotranspiration (`et`), and runoff to compute fortnightly water balance (surplus vs. deficit), breaks down terrain shares, and shows how to inspect additional MWS-level tables.
+
+### 3. Analyse Water Storage: Surface Waterbodies
+
+[Open 03_surface_waterbodies.ipynb in Colab](https://colab.research.google.com/drive/1WM2ha0MTDesMiAaLf2VBlUE8uAF4gg2-?usp=sharing){ .md-button .md-button--primary }
+
+Explore a tehsil's surface waterbodies, compare annual and seasonal water availability with rainfall, and examine a single waterbody and agriculture in its zone of influence.
+
+This notebook queries `get_waterbodies_data_by_admin` and `get_tehsil_data` to inspect historical footprints (`area_ored`) by `waterbody_type` (`individual`, `river`, `canal`), track seasonal water extent across Kharif (`k`), Rabi (`kr`), and Zaid (`krz`), and compare waterbody storage trends against annual and seasonal precipitation from `hydrological_annual`.
+
+### 4. Know Your Village
+
+[Open 04_know_your_village.ipynb in Colab](https://colab.research.google.com/drive/1GIWY5cW0_IWW6Il95B-l_Hc6wtAWlDaW?usp=sharing){ .md-button .md-button--primary }
+
+Use village-level tables returned by `get_tehsil_data` to build a socio-economic and infrastructure profile for any village.
+
+It reads row-per-village tables including `social_economic_indicator`, `facilities_proximity`, `livestock`, and `antyodaya` (alongside `nrega_assets_village` and `mws_intersect_villages`) to examine population and literacy, distances to nearby public services (`l2_*_distance_km` / `l3_*_distance_km`), and village livestock counts.
+
+### 5. Find and Use CoRE Stack Data through STAC
+
+[Open 05_use_stac.ipynb in Colab](https://colab.research.google.com/drive/1SquKh-jAuu9EHdz0t_2BeY7ki8KCWBkk?usp=sharing){ .md-button .md-button--primary }
+
+Discover CoRE Stack geospatial layers programmatically through the [CoRE Stack STAC API](https://api.stac.core-stack.org/) using `pystac-client`, then load their data and published QGIS (`.qml`) styles in Python.
+
+The notebook walks through browsing collections (defaulting to `masalia` in Dumka, Jharkhand), filtering items by bounding box, date interval, or keyword, loading a WFS GeoJSON vector layer (**Drainage Lines** using its `ORDER` field), and displaying a GeoTIFF raster layer (**Land Use Land Cover** for 2024&ndash;25). See [STAC Specs](stac-specs.md) for the full STAC usage guide.
 
 ### Inventory the published layers
 
