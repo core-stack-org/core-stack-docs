@@ -1,0 +1,53 @@
+name: Deploy Docs to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-gh-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and deploy to gh-pages
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python
+        run: uv python install
+
+      - name: Ensure libcairo2 is installed for social cards
+        run: |
+          if ! ldconfig -p | grep -q libcairo.so.2; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends libcairo2
+          fi
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Configure git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Sync local gh-pages branch for fast-forward deploy
+        run: git fetch origin gh-pages:gh-pages || true
+
+      - name: Build and deploy to gh-pages
+        run: uv run mkdocs gh-deploy --clean --remote-branch gh-pages

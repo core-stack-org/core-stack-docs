@@ -4,13 +4,16 @@ This repository contains the source files for the CoRE Stack documentation site 
 
 ## Branch Workflow
 
-- `developer_own_branch`: individual documentation work.
-- `dev`: shared integration branch for reviewed developer work.
-- `staging`: UAT branch. Accepts pull requests from `dev` only.
-- `main`: production source branch. Accepts pull requests from `staging` only.
-- `gh-pages`: generated production site output. This branch is locked and must not be edited manually.
+```text
+developer_own_branch -> dev -> main (locked) -> gh-pages (auto-deployed)
+```
 
-Maintainers should follow the internal release SOP in [DOCUMENTATION_RELEASE_SOP.md](DOCUMENTATION_RELEASE_SOP.md) before promoting changes from `dev` to `staging` and from `staging` to `main`.
+- `developer_own_branch`: individual documentation work branched from `dev`.
+- `dev`: shared integration branch for developer pull requests.
+- `main`: locked production source branch. Requires a pull request (from `dev`), at least 1 approving review, and a passing `Build docs` CI check. No direct pushes are allowed (including admins).
+- `gh-pages`: generated production site output. Kept 1:1 with `main` automatically by GitHub Actions on every merge to `main`. Do not edit or push manually.
+
+Maintainers should follow the internal release SOP in [DOCUMENTATION_RELEASE_SOP.md](DOCUMENTATION_RELEASE_SOP.md) when promoting changes from `dev` to `main`.
 
 ## Local Development
 
@@ -18,6 +21,7 @@ Maintainers should follow the internal release SOP in [DOCUMENTATION_RELEASE_SOP
 git clone https://github.com/core-stack-org/core-stack-docs.git
 cd core-stack-docs
 git checkout dev
+git pull origin dev
 uv sync
 uv run mkdocs serve -a 127.0.0.1:8001
 ```
@@ -30,7 +34,7 @@ Open `http://127.0.0.1:8001` to preview the site.
 - Screenshots and static files belong under `docs/assets/`.
 - If you add, move, or rename a page, update `mkdocs.yml`.
 - Do not commit generated `site/` output.
-- Use short-lived branches such as `docs/update-stac-specs`.
+- Always branch off `dev` using short-lived branches such as `docs/update-stac-specs`, and open your PR into `dev`.
 
 ## Build Commands
 
@@ -47,24 +51,22 @@ uv run mkdocs serve -a 127.0.0.1:8001
 
 ## Production Deployment
 
-Production deploys must be built from `main` after UAT approval:
+Production deploys are fully automated via `.github/workflows/deploy-docs.yml`:
 
-```bash
-git checkout main
-git pull origin main
-uv sync
-uv run mkdocs build --clean
-uv run mkdocs gh-deploy --force --remote-branch gh-pages --cname docs.core-stack.org
-```
+1. Merge reviewed developer PRs into `dev`.
+2. Open a PR from `dev` to `main`, get approval, and wait for the `Build docs` check to pass.
+3. Merge the PR into `main`. GitHub Actions automatically builds `main` and publishes the generated site to `gh-pages` (`https://docs.core-stack.org/`).
 
-`gh-pages` should receive generated output only through the deployment step.
+`gh-pages` must only be updated by the automated deployment workflow so it stays 1:1 with `main`.
 
 ## Repository Layout
 
 ```text
-docs/             # Markdown pages and assets
-overrides/        # Material for MkDocs theme overrides
-mkdocs.yml        # site navigation and theme configuration
-pyproject.toml    # Python dependencies
-uv.lock           # locked Python dependency graph
+.github/workflows/  # CI build validation and automated gh-pages deployment
+docs/               # Markdown pages, assets, and CNAME
+hooks/              # MkDocs build hooks
+overrides/          # Material for MkDocs theme overrides
+mkdocs.yml          # site navigation and theme configuration
+pyproject.toml      # Python dependencies
+uv.lock             # locked Python dependency graph
 ```

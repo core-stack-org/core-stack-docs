@@ -4,23 +4,22 @@ This SOP is for maintainers and developers working on the CoRE Stack documentati
 
 ## Goal
 
-All documentation changes should move through a predictable branch flow:
+All documentation changes move through a predictable, automated branch flow:
 
 ```text
-developer_own_branch -> dev -> staging -> main -> gh-pages
+developer_own_branch -> dev -> main -> gh-pages (auto-build & deploy)
 ```
 
-`main` is the production source branch. The `site/` directory is generated from `main`, then deployed to `https://docs.core-stack.org/` through `gh-pages`.
+`main` is the locked production source branch. Every merge into `main` triggers GitHub Actions (`.github/workflows/deploy-docs.yml`) to build `site/` and push it to `gh-pages`, keeping `gh-pages` 1:1 with `main` and publishing `https://docs.core-stack.org/`.
 
 ## Branch Rules
 
 | Branch | Purpose | Rule |
 | --- | --- | --- |
 | `developer_own_branch` | Individual documentation edits. | Created from latest `dev`. |
-| `dev` | Shared integration branch. | Accepts PRs from developer branches only. Requires 1 review. |
-| `staging` | UAT source branch. | Accepts PRs from `dev` only. |
-| `main` | Production source branch. | Accepts PRs from `staging` only after UAT approval. |
-| `gh-pages` | Generated production deployment branch. | Locked. No manual edits or PRs. |
+| `dev` | Shared integration branch. | Accepts PRs from developer branches. Force pushes and deletions blocked. |
+| `main` | Production source branch. | Strictly locked (including admins). Requires PR (from `dev`), 1 approving review, and passing `Build docs` check. |
+| `gh-pages` | Generated production deployment branch. | Updated automatically by GitHub Actions on push to `main`. No manual edits, PRs, or force pushes. |
 
 ## Developer Workflow
 
@@ -32,7 +31,7 @@ git checkout -b docs/short-change-name
 
 Make documentation changes under `docs/`. If a page is added, renamed, or moved, update `mkdocs.yml`.
 
-Preview and build:
+Preview and build locally:
 
 ```bash
 uv sync
@@ -49,45 +48,24 @@ git commit -m "docs: describe the change"
 git push -u origin docs/short-change-name
 ```
 
-Open a PR into `dev`.
+Open a PR into `dev` and wait for the `Build docs` CI check to pass before merging.
 
-## UAT Promotion
+## Production Promotion (`dev` -> `main` -> `gh-pages`)
 
-After reviewed changes are merged into `dev`, open a PR from `dev` to `staging`.
+1. Open a Pull Request from `dev` into `main`.
+2. Ensure the `Build docs` CI check (`.github/workflows/docs-build.yml`) passes.
+3. Obtain at least 1 approving review from a maintainer.
+4. Merge the PR into `main`.
+5. GitHub Actions (`.github/workflows/deploy-docs.yml`) automatically runs `uv run mkdocs gh-deploy --clean --remote-branch gh-pages`, updating `gh-pages` and publishing `https://docs.core-stack.org/`.
 
-After the PR is merged, build from `staging`:
-
-```bash
-git checkout staging
-git pull origin staging
-uv sync
-SITE_URL=https://uat-docs.core-stack.org uv run mkdocs build --clean
-```
-
-Deploy the generated `site/` directory to the UAT environment.
-
-## Production Promotion
-
-After UAT approval, open a PR from `staging` to `main`.
-
-After the PR is merged:
-
-```bash
-git checkout main
-git pull origin main
-uv sync
-uv run mkdocs build --clean
-uv run mkdocs gh-deploy --force --remote-branch gh-pages --cname docs.core-stack.org
-```
-
-The generated production site is published at `https://docs.core-stack.org/`.
+Do **not** run `mkdocs gh-deploy` manually from a local machine or edit `gh-pages` directly.
 
 ## Release Checklist
 
-- Developer branch is based on latest `dev`.
-- PR target is correct.
-- Required review is complete.
-- `uv run mkdocs build --clean` passes.
-- UAT approval is recorded before merging to `main`.
-- Production deploy is run only from `main`.
-- `gh-pages` receives generated output only.
+- Developer branch is created from latest `dev`.
+- PR into `dev` passes `Build docs` CI check.
+- Promotion PR is from `dev` into `main`.
+- Required maintainer review approval is complete on `main`.
+- `Build docs` CI check passes on the `main` PR.
+- Automated `Deploy Docs to GitHub Pages` workflow succeeds after merging to `main`.
+- `gh-pages` matches `main` 1:1 with no manual commits.
