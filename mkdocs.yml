@@ -49,7 +49,7 @@ theme:
     - content.code.annotate
   icon:
     repo: fontawesome/brands/github
-  logo: assets/logo.png
+  logo: assets/core-stack-logo.png
   favicon: assets/logo.png
 
 extra:
@@ -143,17 +143,17 @@ markdown_extensions:
 
 nav:
   - Home: index.md
-  - Understand CoRE Stack Data Structure:
+  - Data Structure:
       - concepts/watershed-data-structure.md
-      - How Our Pipelines Work Algorithmically: concepts/how-pipelines-work-algorithmically.md           
-  - Use PreComputed Geospatial Data:
+      - How Our Pipelines Work Algorithmically: concepts/how-pipelines-work-algorithmically.md
+  - Precomputed Data:
       - use-precomputed-data/index.md
       - MCP: use-precomputed-data/mcp.md
       - How Current Data Was Computed: use-precomputed-data/how-current-data-was-computed.md
       - Get and Explore Public APIs: use-precomputed-data/public-apis.md
       - API Metadata: use-precomputed-data/api-metadata.md
       - STAC Specs: use-precomputed-data/stac-specs.md
-  - Develop CoRE Stack:
+  - Developers:
       - developers/index.md
       - Installation:
           - Start here: developers/installer.md
@@ -175,7 +175,7 @@ nav:
           - Contributions: community/contributions.md
       - Contributing: community/contributing.md
       - Code of Conduct: community/code-of-conduct.md
-  - References / Learn:
+  - References:
       - reference/index.md
       - Scientific Papers and Research Repositories: reference/scientific-papers-and-research-repositories.md
       - Glossary: reference/glossary.md
